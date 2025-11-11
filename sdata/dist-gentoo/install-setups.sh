@@ -46,3 +46,13 @@ if [[ -d "${REPO_ROOT}/dots-extra/sddm-astronaut-theme" ]]; then
   echo "SDDM theme installed. To enable it, set it in /etc/sddm.conf or /etc/sddm.conf.d/"
   echo "Example: Current=astronaut under [Theme] section"
 fi
+
+# Install GRUB theme
+showfun install-grub-theme
+if [[ -d "${REPO_ROOT}/dots-extra/grub-virtuaverse-theme" ]]; then
+  v sudo mkdir -p /boot/grub/themes/
+  v sudo cp -r "${REPO_ROOT}/dots-extra/grub-virtuaverse-theme" /boot/grub/themes/virtuaverse
+  echo "GRUB theme installed. To enable it, add/update in /etc/default/grub:"
+  echo "  GRUB_THEME=\"/boot/grub/themes/virtuaverse/theme.txt\""
+  echo "Then run: sudo grub-mkconfig -o /boot/grub/grub.cfg"
+fi
