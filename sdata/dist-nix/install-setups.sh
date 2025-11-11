@@ -37,3 +37,12 @@ fi
 v gsettings set org.gnome.desktop.interface font-name 'Rubik 11'
 v gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 v kwriteconfig6 --file kdeglobals --group KDE --key widgetStyle Darkly
+
+# Install SDDM theme
+showfun install-sddm-theme
+if [[ -d "${REPO_ROOT}/dots-extra/sddm-astronaut-theme" ]]; then
+  v sudo mkdir -p /usr/share/sddm/themes/
+  v sudo cp -r "${REPO_ROOT}/dots-extra/sddm-astronaut-theme" /usr/share/sddm/themes/astronaut
+  echo "SDDM theme installed. To enable it, set it in /etc/sddm.conf or /etc/sddm.conf.d/"
+  echo "Example: Current=astronaut under [Theme] section"
+fi
